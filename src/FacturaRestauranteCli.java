@@ -2,11 +2,27 @@ import java.util.Scanner;
 
 public class FacturaRestauranteCli {
 
+    public static int cantidadPlatos;
+    public static float valorPlato, totalPlatos;
+
     public static void iniciar() {
         Scanner teclado = new Scanner(System.in);
 
         // Logica para capturar datos de platos
 
+        System.out.println("Ingrese la cantidad de platos");
+        cantidadPlatos = teclado.nextInt();
+
+        while (cantidadPlatos<1) {
+            System.out.println("Ingrese una cantidad válida");
+            cantidadPlatos = teclado.nextInt(); 
+        }
+
+        for (int i = 1; i<=cantidadPlatos; i++){
+            System.out.println("Ingrese el valor del plato " + i + ": ");
+            valorPlato = teclado.nextFloat();
+            totalPlatos += valorPlato;
+        }
 
         // Logica para capturar datos de bebidas
         System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
@@ -39,6 +55,7 @@ public class FacturaRestauranteCli {
             switch (opcion) {
                 case 1:
                     // Llamar funcion de platos
+                    FacturaRestaurante.calcularValorPlatos();
                     
                     break;
 
