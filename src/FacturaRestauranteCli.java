@@ -44,7 +44,8 @@ public class FacturaRestauranteCli {
 
                 case 2:
                     // Llamar funcion de bebidas
-                    
+                    System.out.println("====== Calculando el valor de las bebidas ======");
+                    FacturaRestaurante.calcularValorBebidas(precios_bebidas);
                     break;
 
                 case 3:

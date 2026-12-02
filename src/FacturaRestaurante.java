@@ -5,8 +5,14 @@ public class FacturaRestaurante {
 
     }
 
-    public static void calcularValorBebidas() {
+    public static void calcularValorBebidas(float[] precios) {
+        float total_bebidas = 0;
         
+        for(float precio : precios){
+            total_bebidas += precio;
+        }
+
+        System.out.println("Las bebidas suman en total: $" + total_bebidas);
 
     }
 
