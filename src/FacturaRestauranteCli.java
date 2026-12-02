@@ -32,6 +32,7 @@ public class FacturaRestauranteCli {
             switch (opcion) {
                 case 1:
                     // Llamar funcion de platos
+                    FacturaRestaurante.calcularValorPlatos();
                     
                     break;
 
