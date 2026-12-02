@@ -10,7 +10,11 @@ public class FacturaRestaurante {
 
     }
 
-    public static void calcularPropina() {
+    public static float calcularPropina(float subtotal, float porcentaje) {
+
+    float propina = subtotal * porcentaje / 100;
+
+    return propina;
 
         
     }
