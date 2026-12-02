@@ -1,6 +1,6 @@
 case 3:
     System.out.print("Ingrese el valor del consumo: $");
-    float subtotal = teclado.nextFloat();
+    float subtotal = teclado.nextFloat(); 
 
     System.out.print("Ingrese el porcentaje de propina: ");
     float porcentaje = teclado.nextFloat();
