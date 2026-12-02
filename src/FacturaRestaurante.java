@@ -4,4 +4,4 @@ public static void calcularPropina(float subtotal, float porcentaje) {
     total_propina = subtotal * porcentaje / 100;
 
     System.out.println("La propina es de: $" + total_propina);
-}
+} 
