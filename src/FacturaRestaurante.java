@@ -1,14 +1,4 @@
-public class FacturaRestaurante {
 
-    public static void calcularValorPlatos() {
-
-
-    }
-
-    public static void calcularValorBebidas() {
-        
-
-    }
 
     float calcularPropina(float subtotal, float porcentaje) {
 
@@ -16,12 +6,6 @@ public class FacturaRestaurante {
 
     return propina;
 
-        
-    }
-
-    public static void calcularTotalFactura() {
-        
-        
-    }
+    
     
 }
