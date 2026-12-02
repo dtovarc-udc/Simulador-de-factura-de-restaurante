@@ -2,35 +2,14 @@ import java.util.Scanner;
 
 public class FacturaRestaurante {
 
-    public static float calcularValorPlatos() {
+    public static void calcularValorPlatos() {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("""
-=== Factura Restaurante ===
-=PLATOS=
-""");
 
-        int cantidadPlatos;
-        float valorPlato, totalPlatos;
+        float totalPlatos = FacturaRestauranteCli.totalPlatos;
 
-        totalPlatos = 0;
-
-        System.out.println("Ingrese la cantidad de platos");
-        cantidadPlatos = scanner.nextInt();
-
-        while (cantidadPlatos<1) {
-            System.out.println("Ingrese una cantidad válida");
-            cantidadPlatos = scanner.nextInt(); 
-        }
-
-        for (int i = 1; i<=cantidadPlatos; i++){
-            System.out.println("Ingrese el valor del plato " + i + ": ");
-            valorPlato = scanner.nextFloat();
-            totalPlatos += valorPlato;
-        }
-
-        return totalPlatos;
-
+        System.out.println("El costo de todos los platos es de: " + totalPlatos);
+        
     }
 
     public static void calcularValorBebidas() {
