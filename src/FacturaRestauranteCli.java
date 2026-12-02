@@ -9,6 +9,13 @@ public class FacturaRestauranteCli {
 
 
         // Logica para capturar datos de bebidas
+        System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
+        int nBebidas = teclado.nextInt();
+        float[] precios_bebidas = new float[nBebidas];
+        for(int i = 0; i < nBebidas; i++){
+            System.out.print(">> Precio de la bebida #"+ (i+1) +": $");
+            precios_bebidas[i] = teclado.nextFloat();
+        }
         
 
         // Logica para capturar dato de propina
