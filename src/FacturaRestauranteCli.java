@@ -1,14 +1,91 @@
-case 3:
-    System.out.print("Ingrese el valor del consumo: $");
-    float subtotal = teclado.nextFloat(); 
+import java.util.Scanner;
 
-    System.out.print("Ingrese el porcentaje de propina: ");
-    float porcentaje = teclado.nextFloat();
+public class FacturaRestauranteCli {
 
-    float propina = FacturaRestaurante.calcularPropina(subtotal, porcentaje);
+    public static int cantidadPlatos;
+    public static float valorPlato, totalPlatos;
 
-    System.out.println("Valor de la propina: $" + propina);
+    public static void iniciar() {
+        Scanner teclado = new Scanner(System.in);
 
-    break;
+        // Logica para capturar datos de platos
 
-case 4:  
+        System.out.println("Ingrese la cantidad de platos");
+        cantidadPlatos = teclado.nextInt();
+
+        while (cantidadPlatos<1) {
+            System.out.println("Ingrese una cantidad válida");
+            cantidadPlatos = teclado.nextInt();
+        }
+
+        for (int i = 1; i<=cantidadPlatos; i++){
+            System.out.println("Ingrese el valor del plato " + i + ": ");
+            valorPlato = teclado.nextFloat();
+            totalPlatos += valorPlato;
+        }
+
+        // Logica para capturar datos de bebidas
+        System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
+        int nBebidas = teclado.nextInt();
+        float[] precios_bebidas = new float[nBebidas];
+        for(int i = 0; i < nBebidas; i++){
+            System.out.print(">> Precio de la bebida #"+ (i+1) +": $");
+            precios_bebidas[i] = teclado.nextFloat();
+        }
+
+
+        // Logica para capturar dato de propina
+
+        int opcion = 0;
+
+        while (opcion > 5 || opcion < 1) {
+            System.out.println("""
+
+====== Menu de opciones ======
+1. Calcular valor de platos
+2. Calcular valor de bebidas
+3. Calcular propina
+4. Calcular total de la factura
+5. Salir
+""");
+            System.out.print(">>>> Seleccione una opcion: ");
+
+            opcion = teclado.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    // Llamar funcion de platos
+                    FacturaRestaurante.calcularValorPlatos();
+
+                    break;
+
+                case 2:
+                    // Llamar funcion de bebidas
+                    System.out.println("====== Calculando el valor de las bebidas ======");
+                    FacturaRestaurante.calcularValorBebidas(precios_bebidas);
+                    break;
+
+                case 3:
+                    // Llamar funcion de propina
+                    float resultado = FacturaRestaurante.calcularPropina(103000, 10);
+
+                    System.out.println("El valor de la propina es: $" + resultado);
+
+                    break;
+
+                case 4:
+                    // Llamar funcion de total
+
+                    break;
+
+                case 5:
+                    System.out.println("====== Programa finalizado ======");
+                    break;
+
+                default:
+                    System.out.println("====== Opcion invalida, intente nuevamente ======");
+                    break;
+            }
+        }
+    }
+}
