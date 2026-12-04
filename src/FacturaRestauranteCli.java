@@ -27,6 +27,13 @@ public class FacturaRestauranteCli {
         // Logica para capturar datos de bebidas
         System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
         int nBebidas = teclado.nextInt();
+
+        while (nBebidas<1) {
+            System.out.println("\n==== Cantidad inválida, intente de nuevo ====");
+            System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
+            nBebidas = teclado.nextInt(); 
+        }
+        
         float[] precios_bebidas = new float[nBebidas];
         for(int i = 0; i < nBebidas; i++){
             System.out.print(">> Precio de la bebida #"+ (i+1) +": $");
@@ -40,8 +47,7 @@ public class FacturaRestauranteCli {
 
         while (opcion > 5 || opcion < 1) {
             System.out.println("""
-
-====== Menu de opciones ======
+\n====== Menu de opciones ======
 1. Calcular valor de platos
 2. Calcular valor de bebidas
 3. Calcular propina
