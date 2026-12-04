@@ -76,10 +76,16 @@ public class FacturaRestauranteCli {
                     
                     break;
 
-                case 4:
-                    // Llamar funcion de total
-                    
-                    break;
+                case 4: {
+    float totalBebidas = 0;
+    for (float p : precios_bebidas) {
+        totalBebidas += p;
+    }
+    float subtotal = FacturaRestauranteCli.totalPlatos + totalBebidas;
+    float propina = subtotal * 0.10f;
+    FacturaRestaurante.calcularTotalFactura(FacturaRestauranteCli.totalPlatos, totalBebidas, propina);
+    break;
+}
 
                 case 5:
                     System.out.println("====== Programa finalizado ======");
