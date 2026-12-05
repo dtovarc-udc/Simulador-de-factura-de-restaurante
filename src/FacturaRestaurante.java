@@ -21,7 +21,6 @@ public class FacturaRestaurante {
 
     }
 
-
     public static float calcularPropina(float subtotal, float porcentaje) {
 
         float valorPropina = 0;
@@ -33,7 +32,8 @@ public class FacturaRestaurante {
 
     public static void calcularTotalFactura() {
 
+    }
+
 
     }
 
-}

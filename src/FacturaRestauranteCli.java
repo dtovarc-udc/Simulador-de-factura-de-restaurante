@@ -36,6 +36,9 @@ public class FacturaRestauranteCli {
 
         // Logica para capturar dato de propina
 
+        System.out.println("Ingrese el porcentaje de propina que desea aplicar:");
+        float porcentajePropinaIngresado = teclado.nextFloat();
+
         int opcion = 0;
 
         while (opcion > 5 || opcion < 1) {
@@ -73,16 +76,13 @@ public class FacturaRestauranteCli {
                         subtotal += precio;
                     }
 
-                    System.out.print("Ingrese el porcentaje de propina que desea aplicar: ");
-                    float porcentajePropina = teclado.nextFloat();
-
-                    float resultado = FacturaRestaurante.calcularPropina(subtotal, porcentajePropina);
+                    float resultado = FacturaRestaurante.calcularPropina(
+                            subtotal,
+                            porcentajePropinaIngresado
+                    );
 
                     System.out.println("El valor de la propina es: $" + resultado);
-
-
-                    break;
-
+                    return;
                 case 4:
                     // Llamar funcion de total
 
