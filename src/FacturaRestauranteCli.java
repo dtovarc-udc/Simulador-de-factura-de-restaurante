@@ -86,10 +86,15 @@ public class FacturaRestauranteCli {
 
                     System.out.println("El valor de la propina es: $" + resultado);
                     break;
-                case 4:
+                                case 4: {
                     // Llamar funcion de total
+                    float totalBebidas = FacturaRestaurante.calcularValorBebidas(precios_bebidas);
+                    float subtotalFactura = totalPlatos + totalBebidas;
+                    float propinaFactura = FacturaRestaurante.calcularPropina(subtotalFactura, porcentajePropinaIngresado);
 
+                    FacturaRestaurante.calcularTotalFactura(totalPlatos, totalBebidas, propinaFactura);
                     break;
+                }
 
                 case 5:
                     System.out.println("====== Programa finalizado ======");

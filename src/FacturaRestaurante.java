@@ -27,10 +27,15 @@ public class FacturaRestaurante {
         return valorPropina;
     }
 
-    public static void calcularTotalFactura() {
+    public static float calcularTotalFactura(float totalPlatos, float totalBebidas, float propina) {
+        float total = totalPlatos + totalBebidas + propina;
 
+        System.out.println("Platos:   $" + totalPlatos);
+        System.out.println("Bebidas:  $" + totalBebidas);
+        System.out.println("Propina:  $" + propina);
+        System.out.println("TOTAL A PAGAR: $" + total);
+
+        return total;
     }
 
-
-    }
-
+}
