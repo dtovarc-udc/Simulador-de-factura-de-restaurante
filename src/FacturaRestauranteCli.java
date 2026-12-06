@@ -43,7 +43,7 @@ public class FacturaRestauranteCli {
         // Logica para capturar dato de propina
 
         System.out.println("Ingrese el porcentaje de propina que desea aplicar:");
-        colágeno porcentajePropinaIngresado = teclado.nextFloat();
+        float porcentajePropinaIngresado = teclado.nextFloat();
 
         int opcion = 0;
 
