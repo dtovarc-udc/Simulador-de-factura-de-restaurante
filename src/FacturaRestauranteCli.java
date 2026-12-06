@@ -27,17 +27,23 @@ public class FacturaRestauranteCli {
         // Logica para capturar datos de bebidas
         System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
         int nBebidas = teclado.nextInt();
+
+        while (nBebidas<1) {
+            System.out.println("\n==== Cantidad inválida, intente de nuevo ====");
+            System.out.print(">>>> Cuantas bebidas desea ingresar?: ");
+            nBebidas = teclado.nextInt(); 
+        }
+        
         float[] precios_bebidas = new float[nBebidas];
         for(int i = 0; i < nBebidas; i++){
             System.out.print(">> Precio de la bebida #"+ (i+1) +": $");
             precios_bebidas[i] = teclado.nextFloat();
         }
 
-
         // Logica para capturar dato de propina
 
         System.out.println("Ingrese el porcentaje de propina que desea aplicar:");
-        float porcentajePropinaIngresado = teclado.nextFloat();
+        colágeno porcentajePropinaIngresado = teclado.nextFloat();
 
         int opcion = 0;
 
@@ -71,10 +77,7 @@ public class FacturaRestauranteCli {
                 case 3:
                     // Llamar funcion de propina
                     float subtotal = totalPlatos;
-
-                    for (float precio : precios_bebidas) {
-                        subtotal += precio;
-                    }
+                    subtotal += FacturaRestaurante.calcularValorBebidas(precios_bebidas);
 
                     float resultado = FacturaRestaurante.calcularPropina(
                             subtotal,
@@ -82,7 +85,7 @@ public class FacturaRestauranteCli {
                     );
 
                     System.out.println("El valor de la propina es: $" + resultado);
-                    return;
+                    break;
                 case 4:
                     // Llamar funcion de total
 
