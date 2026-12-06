@@ -15,7 +15,7 @@ public class FacturaRestauranteCli {
 
         while (cantidadPlatos<1) {
             System.out.println("Ingrese una cantidad válida");
-            cantidadPlatos = teclado.nextInt(); 
+            cantidadPlatos = teclado.nextInt();
         }
 
         for (int i = 1; i<=cantidadPlatos; i++){
@@ -39,15 +39,18 @@ public class FacturaRestauranteCli {
             System.out.print(">> Precio de la bebida #"+ (i+1) +": $");
             precios_bebidas[i] = teclado.nextFloat();
         }
-        
 
         // Logica para capturar dato de propina
-        
+
+        System.out.println("Ingrese el porcentaje de propina que desea aplicar:");
+        float porcentajePropinaIngresado = teclado.nextFloat();
+
         int opcion = 0;
 
         while (opcion > 5 || opcion < 1) {
             System.out.println("""
-\n====== Menu de opciones ======
+
+====== Menu de opciones ======
 1. Calcular valor de platos
 2. Calcular valor de bebidas
 3. Calcular propina
@@ -55,14 +58,14 @@ public class FacturaRestauranteCli {
 5. Salir
 """);
             System.out.print(">>>> Seleccione una opcion: ");
-        
+
             opcion = teclado.nextInt();
 
             switch (opcion) {
                 case 1:
                     // Llamar funcion de platos
                     FacturaRestaurante.calcularValorPlatos();
-                    
+
                     break;
 
                 case 2:
@@ -73,18 +76,25 @@ public class FacturaRestauranteCli {
 
                 case 3:
                     // Llamar funcion de propina
-                    
-                    break;
+                    float subtotal = totalPlatos;
+                    subtotal += FacturaRestaurante.calcularValorBebidas(precios_bebidas);
 
+                    float resultado = FacturaRestaurante.calcularPropina(
+                            subtotal,
+                            porcentajePropinaIngresado
+                    );
+
+                    System.out.println("El valor de la propina es: $" + resultado);
+                    break;
                 case 4:
                     // Llamar funcion de total
-                    
+
                     break;
 
                 case 5:
                     System.out.println("====== Programa finalizado ======");
                     break;
-            
+
                 default:
                     System.out.println("====== Opcion invalida, intente nuevamente ======");
                     break;

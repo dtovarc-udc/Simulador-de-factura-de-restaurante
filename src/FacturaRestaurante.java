@@ -4,12 +4,12 @@ public class FacturaRestaurante {
 
         float totalPlatos = FacturaRestauranteCli.totalPlatos;
         System.out.println("El costo de todos los platos es de: " + totalPlatos);
-        
+
     }
 
     public static float calcularValorBebidas(float[] precios) {
         float total_bebidas = 0;
-        
+
         for(float precio : precios){
             total_bebidas += precio;
         }
@@ -18,14 +18,19 @@ public class FacturaRestaurante {
         return total_bebidas;
     }
 
-    public static void calcularPropina() {
+    public static float calcularPropina(float subtotal, float porcentaje) {
 
-        
+        float valorPropina = 0;
+
+        valorPropina = subtotal * porcentaje / 100;
+
+        return valorPropina;
     }
 
     public static void calcularTotalFactura() {
-        
-        
+
     }
-    
-}
+
+
+    }
+
