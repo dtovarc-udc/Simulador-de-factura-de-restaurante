@@ -24,9 +24,9 @@ Una aplicación por consola que permita calcular el valor final de una cuenta en
 | Desarrollador | Funcionalidad |
 |---|---|
 | Jainer Manuel Diaz Rivera | Calcular el valor de los platos principales. |
-| Camilo Andrés Yepez Montes | Pendiente de asignación. |
-| Daniel David Tovar Carranza | Pendiente de asignación. |
-| Juan Carlos Ojeda León | Pendiente de asignación. |
+| Camilo Andrés Yepez Montes | Calcular propina |
+| Daniel David Tovar Carranza | Calcular valor de bebidas |
+| Juan Carlos Ojeda León | Calcular total a pagar |
 
 ## 4. Instrucciones de ejecución
 
